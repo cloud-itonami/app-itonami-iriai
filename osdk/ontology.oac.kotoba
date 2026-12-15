@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-iriai
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iriailifelinecommons.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-iriai")
+  (:iri-base "https://itonami.cloud/ns/iriai-lifeline-commons#")
+
+  (class :iriai-lifeline-commons/LifelineAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:iriai-lifeline-commons/DomainGovernedArtifact])
+    (:primary-key :iriai-lifeline-commons/entityId)
+    (:required [:iriai-lifeline-commons/entityId :iriai-lifeline-commons/lifelineType :iriai-lifeline-commons/conditionScore :iriai-lifeline-commons/lastInspection :iriai-lifeline-commons/isOperational])
+    (:invariant "An asset with conditionScore below 0.2 and isOperational=false must have an open MaintenanceVerdict with urgencyLevel >= 4.")
+    (:meaning "State machine governing the lifecycle of a lifeline asset from operational through degraded to decommissioned."))
+
+  (class :iriai-lifeline-commons/CommonsFundingProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:iriai-lifeline-commons/DomainGovernedArtifact])
+    (:primary-key :iriai-lifeline-commons/entityId)
+    (:required [:iriai-lifeline-commons/entityId :iriai-lifeline-commons/requestedAmount :iriai-lifeline-commons/purpose :iriai-lifeline-commons/submittedAt :iriai-lifeline-commons/isApproved])
+    (:invariant "A CommonsFundingProposal with isApproved=true must have a linked GovernanceDecision where votesFor exceeds votesAgainst.")
+    (:meaning "Gate ensuring funding proposals cannot be approved without sufficient governance votes."))
+
+  (class :iriai-lifeline-commons/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:iriai-lifeline-commons/DomainGovernedArtifact])
+    (:primary-key :iriai-lifeline-commons/entityId)
+    (:required [:iriai-lifeline-commons/entityId :iriai-lifeline-commons/decisionType :iriai-lifeline-commons/votesFor :iriai-lifeline-commons/votesAgainst :iriai-lifeline-commons/decidedAt])
+    (:invariant "An IriaiMember with isActive=false must not have any GovernanceDecision votes recorded after their deactivation timestamp.")
+    (:meaning "Invariant enforcing the 1 SBT = 1 vote principle and preventing duplicate or revoked members from voting."))
+
+  (class :iriai-lifeline-commons/MaintenanceVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:iriai-lifeline-commons/DomainGovernedArtifact])
+    (:primary-key :iriai-lifeline-commons/entityId)
+    (:required [:iriai-lifeline-commons/entityId :iriai-lifeline-commons/verdict :iriai-lifeline-commons/urgencyLevel :iriai-lifeline-commons/assessedAt :iriai-lifeline-commons/requiresFunding])
+    (:invariant "A LifelineCoverageMap with coverageRatio below 0.8 must be linked to at least one CommonsFundingProposal with isApproved=false.")
+    (:meaning "Check ensuring no lifeline asset is mapped to a coverage region with inadequate population coverage."))
+
+  (class :iriai-lifeline-commons/LifelineCoverageMap
+    (:extends [:kotoba/Resource])
+    (:implements [:iriai-lifeline-commons/DomainGovernedArtifact])
+    (:primary-key :iriai-lifeline-commons/entityId)
+    (:required [:iriai-lifeline-commons/entityId :iriai-lifeline-commons/coverageRegion :iriai-lifeline-commons/populationServed :iriai-lifeline-commons/coverageRatio :iriai-lifeline-commons/lastUpdated])
+    (:invariant "A MaintenanceVerdict with assessedAt older than 90 days must have a corresponding LifelineAsset with lastInspection more recent than assesse")
+    (:meaning "Freshness invariant ensuring maintenance verdicts are not stale relative to asset inspection recency."))
+
+  (class :iriai-lifeline-commons/IriaiMember
+    (:extends [:kotoba/Resource])
+    (:implements [:iriai-lifeline-commons/DomainGovernedArtifact])
+    (:primary-key :iriai-lifeline-commons/entityId)
+    (:required [:iriai-lifeline-commons/entityId :iriai-lifeline-commons/sbtAddress :iriai-lifeline-commons/joinedAt :iriai-lifeline-commons/isActive :iriai-lifeline-commons/membershipTier])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A member holding iriai rights of use over the commons lifelines, identified by SBT."))
+
+  (relation :iriai-lifeline-commons/assetHasMaintenanceVerdict
+    (:from :iriai-lifeline-commons/LifelineAsset)
+    (:to :iriai-lifeline-commons/MaintenanceVerdict)
+    (:foreign-key :iriai-lifeline-commons/entityId))
+
+  (relation :iriai-lifeline-commons/verdictTriggersFunding
+    (:from :iriai-lifeline-commons/MaintenanceVerdict)
+    (:to :iriai-lifeline-commons/CommonsFundingProposal)
+    (:foreign-key :iriai-lifeline-commons/entityId))
+
+  (relation :iriai-lifeline-commons/proposalGovernedByDecision
+    (:from :iriai-lifeline-commons/CommonsFundingProposal)
+    (:to :iriai-lifeline-commons/GovernanceDecision)
+    (:foreign-key :iriai-lifeline-commons/entityId))
+
+  (relation :iriai-lifeline-commons/memberVotesOnDecision
+    (:from :iriai-lifeline-commons/IriaiMember)
+    (:to :iriai-lifeline-commons/GovernanceDecision)
+    (:foreign-key :iriai-lifeline-commons/entityId))
+
+  (relation :iriai-lifeline-commons/assetCoveredByMap
+    (:from :iriai-lifeline-commons/LifelineAsset)
+    (:to :iriai-lifeline-commons/LifelineCoverageMap)
+    (:foreign-key :iriai-lifeline-commons/entityId))
+
+  (action :iriai-lifeline-commons/record-asset-inspection
+    (:target :iriai-lifeline-commons/LifelineAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection."))
+
+  (action :iriai-lifeline-commons/submit-funding-proposal
+    (:target :iriai-lifeline-commons/CommonsFundingProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a new funding proposal for lifeline maintenance or improvement."))
+
+  (action :iriai-lifeline-commons/cast-governance-vote
+    (:target :iriai-lifeline-commons/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote."))
+
+  (action :iriai-lifeline-commons/issue-maintenance-verdict
+    (:target :iriai-lifeline-commons/MaintenanceVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a maintenance verdict for a lifeline asset based on condition assessment."))
+
+  (action :iriai-lifeline-commons/register-iriai-member
+    (:target :iriai-lifeline-commons/IriaiMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new member into the commons with their SBT address and membership tier."))
+
+)

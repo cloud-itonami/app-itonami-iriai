@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-iriai-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiIriai",
+  "ontologySha256": "5105848b36af955718d4c01dc0c96f918b4d5d5bd68f82212398bdef6c6e5f08",
+  "ontologyMetadataSha256": "2dd46b5beb2ce7b0b0cc827f0126f632d25282e14c78b204a073c549890de0d7",
+  "sdkTreeSha256": "a8031993296b60893a1688ad3ddc17500b7370c20b0174cf715a9f82ba4bb380",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f785fb126236371c0d423220b0bbd6bae62403f0923bb8e561b2a1951a2b50ab"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "72992e14105889f0d0391ac4f276ff275451c9a2aadf0da14998fca859a4cf62"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "084dc485f6cd3ff39aec9c6e647940b66b784dcf2e46cd189db6d93ff7fdf6df"
+    },
+    {
+      "path": "sdk/ontology/actions/castGovernanceVote.ts",
+      "sha256": "9567c1eb5909160aaa2c261907148586577f3b462aa011ddb0a85fc381428571"
+    },
+    {
+      "path": "sdk/ontology/actions/issueMaintenanceVerdict.ts",
+      "sha256": "1756460e321559a14276a3afa6b91322ba2a721adee68c19435853bddd46be42"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAssetInspection.ts",
+      "sha256": "2761cc05aab41809066aea203cfccc546c637472411aec3b2048c0f20230359b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIriaiMember.ts",
+      "sha256": "bc91ac5eb80f943eb5aae2e150998c0ed9b0155405bf6770616ed28fc6b094c2"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFundingProposal.ts",
+      "sha256": "f98e8ba85b30897808b50b3b45f37286766e3f423b1b1bf72c416a57e4e5103b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "97af4d45a59b9960fcd14e308c62cfdf450246d80116a3ec820b275b9917dfbd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ac92d476dcd1269f82111c8bccce42ef431768da3530ca0da1163951a459855c"
+    },
+    {
+      "path": "sdk/ontology/objects/CommonsFundingProposal.ts",
+      "sha256": "b5b72b530f6c07dd33c2328ad43084ab0e4cecbb3b27f051aa9becc2aba3be1c"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "881208b6f94ba3d9cd5aa3e11a5e54c5a9d0eea6c5388f99f8297748b2578020"
+    },
+    {
+      "path": "sdk/ontology/objects/IriaiMember.ts",
+      "sha256": "653f1ab1739e754bcfb1ccf3cd7bb5e3929e73da0c53d25964f2c7ceeb57b887"
+    },
+    {
+      "path": "sdk/ontology/objects/LifelineAsset.ts",
+      "sha256": "7a366af68c1be368ccee2bdb47cb94f573f463586a411246eb43bea8218ed9fd"
+    },
+    {
+      "path": "sdk/ontology/objects/LifelineCoverageMap.ts",
+      "sha256": "d3883f6a10c053f9efa2fe10f01a14f6d04d827a2f160288a0f912a9b49a0bfa"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceVerdict.ts",
+      "sha256": "69104e3624e89ff181a321764229f2d1474ec0d8e10b3668b82d79501b13d35e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
