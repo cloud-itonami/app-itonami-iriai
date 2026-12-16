@@ -11,16 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace castGovernanceVote {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    bindingStatus: {
+      displayName: 'BindingStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    decidedAt: {
-      displayName: 'DecidedAt';
+    decisionDate: {
+      displayName: 'DecisionDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     decisionType: {
@@ -53,6 +65,24 @@ export namespace castGovernanceVote {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    relatedProposalId: {
+      displayName: 'RelatedProposalId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -65,27 +95,19 @@ export namespace castGovernanceVote {
       nullable: false;
       type: 'string';
     };
-    votesAgainst: {
-      displayName: 'VotesAgainst';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    votesFor: {
-      displayName: 'VotesFor';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote.
+   * Record a member's SBT-weighted vote on a governance decision, enforcing 1 SBT = 1 vote charter rule.
    */
   export interface Params {
+    readonly bindingStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly decisionDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly decisionType: ActionParam.PrimitiveType<'string'>;
 
@@ -97,19 +119,21 @@ export namespace castGovernanceVote {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly relatedProposalId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly votesAgainst: ActionParam.PrimitiveType<'integer'>;
-
-    readonly votesFor: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote.
+     * Record a member's SBT-weighted vote on a governance decision, enforcing 1 SBT = 1 vote charter rule.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: castGovernanceVote.Params,
@@ -124,28 +148,31 @@ export namespace castGovernanceVote {
 }
 
 /**
- * Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote.
+ * Record a member's SBT-weighted vote on a governance decision, enforcing 1 SBT = 1 vote charter rule.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [bindingStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} decisionDate
  * @param {ActionParam.PrimitiveType<"string">} decisionType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} relatedProposalId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} votesAgainst
- * @param {ActionParam.PrimitiveType<"integer">} votesFor
  */
 export interface castGovernanceVote extends ActionDefinition<castGovernanceVote.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'castGovernanceVote';
-    description: "Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote.";
+    description: "Record a member's SBT-weighted vote on a governance decision, enforcing 1 SBT = 1 vote charter rule.";
     displayName: 'Cast Governance Vote';
     modifiedEntities: {
       GovernanceDecision: {

@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CommonsFundingProposal } from './CommonsFundingProposal.js';
-import type { IriaiMember } from './IriaiMember.js';
+import type { LifelineAsset } from './LifelineAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,39 @@ import type {
 
 export namespace GovernanceDecision {
   export type PropertyKeys =
+    | 'bindingStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decidedAt'
+    | 'decisionDate'
     | 'decisionType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'relatedProposalId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'votesAgainst'
-    | 'votesFor';
+    | 'validationDigest';
 
   export interface Links {
-    readonly decision: $SingleLinkAccessor<IriaiMember>;
-    readonly governedProposal: $SingleLinkAccessor<CommonsFundingProposal>;
+    readonly boundAssets: LifelineAsset.ObjectSet;
+    readonly proposal: $SingleLinkAccessor<CommonsFundingProposal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BindingStatus'
+     */
+    readonly bindingStatus: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +60,9 @@ export namespace GovernanceDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecidedAt'
+     *   display name: 'DecisionDate'
      */
-    readonly decidedAt: $PropType['timestamp'] | undefined;
+    readonly decisionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,6 +96,24 @@ export namespace GovernanceDecision {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelatedProposalId'
+     */
+    readonly relatedProposalId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -90,18 +123,6 @@ export namespace GovernanceDecision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VotesAgainst'
-     */
-    readonly votesAgainst: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VotesFor'
-     */
-    readonly votesFor: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
     strictProps: GovernanceDecision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernanceDecision';
-    description: 'A binding decision made under 1 SBT = 1 vote governance for the commons.';
+    description: 'A binding governance decision made by iriai members under the 1 SBT = 1 vote charter rule.';
     displayName: 'Governance Decision';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,31 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decision: $ObjectMetadata.Link<IriaiMember, false>;
-      governedProposal: $ObjectMetadata.Link<CommonsFundingProposal, false>;
+      boundAssets: $ObjectMetadata.Link<LifelineAsset, true>;
+      proposal: $ObjectMetadata.Link<CommonsFundingProposal, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BindingStatus'
+       */
+      bindingStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +196,9 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecidedAt'
+       *   display name: 'DecisionDate'
        */
-      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decisionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,6 +232,24 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelatedProposalId'
+       */
+      relatedProposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -208,18 +259,6 @@ export interface GovernanceDecision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VotesAgainst'
-       */
-      votesAgainst: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VotesFor'
-       */
-      votesFor: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.GovernanceDecision';
     status: 'ACTIVE';

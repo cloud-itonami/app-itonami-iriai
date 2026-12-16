@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitFundingProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,16 +47,22 @@ export namespace submitFundingProposal {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    purpose: {
-      displayName: 'Purpose';
+    proposalTitle: {
+      displayName: 'ProposalTitle';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     requestedAmount: {
@@ -59,11 +71,17 @@ export namespace submitFundingProposal {
       nullable: false;
       type: 'double';
     };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    submissionDate: {
+      displayName: 'SubmissionDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    targetLifeline: {
+      displayName: 'TargetLifeline';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,12 +95,20 @@ export namespace submitFundingProposal {
       nullable: false;
       type: 'string';
     };
+    voteCount: {
+      displayName: 'VoteCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
   };
 
   /**
-   * Submit a new funding proposal for lifeline maintenance or improvement.
+   * Submit a new funding proposal for commons operations, initiating the governance vote cycle.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +119,29 @@ export namespace submitFundingProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly purpose: ActionParam.PrimitiveType<'string'>;
+    readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestedAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly submissionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly targetLifeline: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly voteCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a new funding proposal for lifeline maintenance or improvement.
+     * Submit a new funding proposal for commons operations, initiating the governance vote cycle.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitFundingProposal.Params,
@@ -124,28 +156,32 @@ export namespace submitFundingProposal {
 }
 
 /**
- * Submit a new funding proposal for lifeline maintenance or improvement.
+ * Submit a new funding proposal for commons operations, initiating the governance vote cycle.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} purpose
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} proposalTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} requestedAmount
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submissionDate]
+ * @param {ActionParam.PrimitiveType<"string">} targetLifeline
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [voteCount]
  */
 export interface submitFundingProposal extends ActionDefinition<submitFundingProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitFundingProposal';
-    description: 'Submit a new funding proposal for lifeline maintenance or improvement.';
+    description: 'Submit a new funding proposal for commons operations, initiating the governance vote cycle.';
     displayName: 'Submit Funding Proposal';
     modifiedEntities: {
       CommonsFundingProposal: {

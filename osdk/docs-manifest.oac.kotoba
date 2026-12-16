@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-iriai
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.iriailifelinecommons.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-iriai")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 12547)
+    (:md/sha256 "7aecfadc4bb6c77bfe939c8a582be06a1781dd4bb3a9639275a8a254467df692"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 3841)
+    (:md/sha256 "a2caced1a28cef69c978127c40b8656eee7adff2036e0a2a3740b1e9c421c8a4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4238)
+    (:md/sha256 "dd516ba3d2e7bcaae720a5a3221a3ab84d9e9fbfe42ff3d78201f6d9dde492e8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "deploy/README.md")
+    (:md/role :readme)
+    (:md/bytes 1694)
+    (:md/sha256 "26b6c4bef44f3b636d17ba26708ec1ad5d7810dd77f98ad591160ce5303608ca"))
+
+)

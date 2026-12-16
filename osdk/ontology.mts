@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-iriai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,51 @@ export const objLifelineAsset = defineObject({
   apiName: "LifelineAsset",
   displayName: "Lifeline Asset",
   pluralDisplayName: "Lifeline Assets",
-  description: "A physical or logical lifeline resource (hikari, mizuho, kamado, noroshi) held as commons property.",
+  description: "A physical or logical lifeline asset (hikari, mizuho, kama, tsuushin) held as commons property under iriai membership rights.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     lifelineType: str(),
-    conditionScore: dbl(),
+    assetCondition: str(),
+    coverageZone: str(),
+    operationalStatus: bool(),
     lastInspection: ts(),
-    isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objIriaiMember = defineObject({
+  apiName: "IriaiMember",
+  displayName: "Iriai Member",
+  pluralDisplayName: "Iriai Members",
+  description: "A registered member of the iriai commons holding 入会権 (right of use) over the shared lifeline resources.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    memberName: str(),
+    sbtBalance: int(),
+    membershipTier: str(),
+    registrationDate: ts(),
+    activeStatus: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +182,24 @@ export const objCommonsFundingProposal = defineObject({
   apiName: "CommonsFundingProposal",
   displayName: "Commons Funding Proposal",
   pluralDisplayName: "Commons Funding Proposals",
-  description: "A proposal for funding allocation to maintain or improve a lifeline under the commons model.",
+  description: "A proposal for funding commons operations, subject to governance vote under 1 SBT = 1 vote rule.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    proposalTitle: str(),
     requestedAmount: dbl(),
-    purpose: str(),
-    submittedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetLifeline: str(),
+    submissionDate: ts(),
+    voteCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,20 +209,23 @@ export const objGovernanceDecision = defineObject({
   apiName: "GovernanceDecision",
   displayName: "Governance Decision",
   pluralDisplayName: "Governance Decisions",
-  description: "A binding decision made under 1 SBT = 1 vote governance for the commons.",
+  description: "A binding governance decision made by iriai members under the 1 SBT = 1 vote charter rule.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     decisionType: str(),
-    votesFor: int(),
-    votesAgainst: int(),
-    decidedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    relatedProposalId: str(),
+    decisionDate: ts(),
+    bindingStatus: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +235,23 @@ export const objMaintenanceVerdict = defineObject({
   apiName: "MaintenanceVerdict",
   displayName: "Maintenance Verdict",
   pluralDisplayName: "Maintenance Verdicts",
-  description: "An assessment verdict on whether a lifeline asset requires maintenance intervention.",
+  description: "A maintenance verdict issued for a lifeline asset, determining repair, replacement, or decommission status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    verdict: str(),
-    urgencyLevel: int(),
-    assessedAt: ts(),
-    requiresFunding: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    verdictType: str(),
+    assetId: str(),
+    urgencyLevel: str(),
+    issuedDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,43 +261,23 @@ export const objLifelineCoverageMap = defineObject({
   apiName: "LifelineCoverageMap",
   displayName: "Lifeline Coverage Map",
   pluralDisplayName: "Lifeline Coverage Maps",
-  description: "A geographic or population coverage map showing which areas are served by which lifelines.",
+  description: "A geographic mapping of lifeline coverage zones and their service status across the commons territory.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    coverageRegion: str(),
-    populationServed: int(),
-    coverageRatio: dbl(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIriaiMember = defineObject({
-  apiName: "IriaiMember",
-  displayName: "Iriai Member (入会員)",
-  pluralDisplayName: "Iriai Member (入会員)s",
-  description: "A member holding iriai rights of use over the commons lifelines, identified by SBT.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sbtAddress: str(),
-    joinedAt: ts(),
-    isActive: bool(),
-    membershipTier: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    zoneName: str(),
+    coveredPopulation: int(),
+    serviceReliability: dbl(),
+    mapUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -241,109 +306,155 @@ export const linkAssetHasMaintenanceVerdict = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVerdictTriggersFunding = defineLink({
-  apiName: "verdictTriggersFunding",
-  one: {
-    object: objMaintenanceVerdict,
-    metadata: {
-      apiName: "fundingProposals",
-      displayName: "fundingProposals",
-      pluralDisplayName: "fundingProposals",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCommonsFundingProposal,
-    metadata: {
-      apiName: "triggeringVerdict",
-      displayName: "triggeringVerdict",
-      pluralDisplayName: "triggeringVerdict",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProposalGovernedByDecision = defineLink({
-  apiName: "proposalGovernedByDecision",
+export const linkProposalHasGovernanceDecision = defineLink({
+  apiName: "proposalHasGovernanceDecision",
   one: {
     object: objCommonsFundingProposal,
     metadata: {
-      apiName: "governanceDecisions",
-      displayName: "governanceDecisions",
-      pluralDisplayName: "governanceDecisions",
+      apiName: "decisions",
+      displayName: "decisions",
+      pluralDisplayName: "decisions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGovernanceDecision,
     metadata: {
-      apiName: "governedProposal",
-      displayName: "governedProposal",
-      pluralDisplayName: "governedProposal",
+      apiName: "proposal",
+      displayName: "proposal",
+      pluralDisplayName: "proposal",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMemberVotesOnDecision = defineLink({
-  apiName: "memberVotesOnDecision",
+export const linkMemberVotesOnProposal = defineLink({
+  apiName: "memberVotesOnProposal",
   one: {
     object: objIriaiMember,
     metadata: {
-      apiName: "castVotes",
-      displayName: "castVotes",
-      pluralDisplayName: "castVotes",
+      apiName: "proposalsVotedOn",
+      displayName: "proposalsVotedOn",
+      pluralDisplayName: "proposalsVotedOn",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernanceDecision,
+    object: objCommonsFundingProposal,
     metadata: {
-      apiName: "decision",
-      displayName: "decision",
-      pluralDisplayName: "decision",
+      apiName: "member",
+      displayName: "member",
+      pluralDisplayName: "member",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAssetCoveredByMap = defineLink({
-  apiName: "assetCoveredByMap",
+export const linkCoverageMapCoversAsset = defineLink({
+  apiName: "coverageMapCoversAsset",
   one: {
-    object: objLifelineAsset,
-    metadata: {
-      apiName: "coverageMaps",
-      displayName: "coverageMaps",
-      pluralDisplayName: "coverageMaps",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objLifelineCoverageMap,
     metadata: {
-      apiName: "coveredAsset",
-      displayName: "coveredAsset",
-      pluralDisplayName: "coveredAsset",
+      apiName: "coveredAssets",
+      displayName: "coveredAssets",
+      pluralDisplayName: "coveredAssets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLifelineAsset,
+    metadata: {
+      apiName: "coverageMap",
+      displayName: "coverageMap",
+      pluralDisplayName: "coverageMap",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionRecordAssetInspection = defineCreateObjectAction({
-  objectType: objLifelineAsset,
-  apiName: "record-asset-inspection",
-  displayName: "Record Asset Inspection",
-  description: "Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection.",
+export const linkGovernanceDecisionBindsAsset = defineLink({
+  apiName: "governanceDecisionBindsAsset",
+  one: {
+    object: objGovernanceDecision,
+    metadata: {
+      apiName: "boundAssets",
+      displayName: "boundAssets",
+      pluralDisplayName: "boundAssets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLifelineAsset,
+    metadata: {
+      apiName: "governanceDecision",
+      displayName: "governanceDecision",
+      pluralDisplayName: "governanceDecision",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "iriaiLifelineCommonsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "iriaiLifelineCommonsGovernedRecords",
+      displayName: "iriaiLifelineCommonsGovernedRecords",
+      pluralDisplayName: "iriaiLifelineCommonsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLifelineAsset,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "iriaiLifelineCommonsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "iriaiLifelineCommonsDomainItems",
+      displayName: "iriaiLifelineCommonsDomainItems",
+      pluralDisplayName: "iriaiLifelineCommonsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLifelineAsset,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterIriaiMember = defineCreateObjectAction({
+  objectType: objIriaiMember,
+  apiName: "register-iriai-member",
+  displayName: "Register Iriai Member",
+  description: "Register a new member into the iriai commons with initial SBT allocation and membership tier assignment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    lifelineType: reqStr(),
-    conditionScore: reqDbl(),
-    lastInspection: reqTs(),
+    memberName: reqStr(),
+    sbtBalance: reqInt(),
+    membershipTier: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,13 +467,13 @@ export const actionSubmitFundingProposal = defineCreateObjectAction({
   objectType: objCommonsFundingProposal,
   apiName: "submit-funding-proposal",
   displayName: "Submit Funding Proposal",
-  description: "Submit a new funding proposal for lifeline maintenance or improvement.",
+  description: "Submit a new funding proposal for commons operations, initiating the governance vote cycle.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    proposalTitle: reqStr(),
     requestedAmount: reqDbl(),
-    purpose: reqStr(),
-    submittedAt: reqTs(),
+    targetLifeline: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,13 +486,32 @@ export const actionCastGovernanceVote = defineCreateObjectAction({
   objectType: objGovernanceDecision,
   apiName: "cast-governance-vote",
   displayName: "Cast Governance Vote",
-  description: "Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote.",
+  description: "Record a member's SBT-weighted vote on a governance decision, enforcing 1 SBT = 1 vote charter rule.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     decisionType: reqStr(),
-    votesFor: reqInt(),
-    votesAgainst: reqInt(),
+    relatedProposalId: reqStr(),
+    decisionDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordAssetInspection = defineCreateObjectAction({
+  objectType: objLifelineAsset,
+  apiName: "record-asset-inspection",
+  displayName: "Record Asset Inspection",
+  description: "Record a new inspection of a lifeline asset, updating condition assessment and operational status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    lifelineType: reqStr(),
+    assetCondition: reqStr(),
+    coverageZone: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,32 +524,13 @@ export const actionIssueMaintenanceVerdict = defineCreateObjectAction({
   objectType: objMaintenanceVerdict,
   apiName: "issue-maintenance-verdict",
   displayName: "Issue Maintenance Verdict",
-  description: "Issue a maintenance verdict for a lifeline asset based on condition assessment.",
+  description: "Issue a maintenance verdict for a lifeline asset with execution mode binding via validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    verdict: reqStr(),
-    urgencyLevel: reqInt(),
-    assessedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterIriaiMember = defineCreateObjectAction({
-  objectType: objIriaiMember,
-  apiName: "register-iriai-member",
-  displayName: "Register Iriai Member",
-  description: "Register a new member into the commons with their SBT address and membership tier.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sbtAddress: reqStr(),
-    joinedAt: reqTs(),
-    isActive: reqBool(),
+    verdictType: reqStr(),
+    assetId: reqStr(),
+    urgencyLevel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
