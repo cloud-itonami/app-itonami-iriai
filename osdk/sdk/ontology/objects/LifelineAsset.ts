@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MaintenanceVerdict } from './MaintenanceVerdict.js';
 import type { LifelineCoverageMap } from './LifelineCoverageMap.js';
+import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +21,27 @@ import type {
 
 export namespace LifelineAsset {
   export type PropertyKeys =
-    | 'conditionScore'
+    | 'assetCondition'
+    | 'canonicalTargetId'
+    | 'coverageZone'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
     | 'lastInspection'
     | 'lifelineType'
+    | 'ontologyVerificationState'
+    | 'operationalStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageMaps: LifelineCoverageMap.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coverageMap: $SingleLinkAccessor<LifelineCoverageMap>;
+    readonly governanceDecision: $SingleLinkAccessor<GovernanceDecision>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly verdicts: MaintenanceVerdict.ObjectSet;
   }
 
@@ -39,9 +49,21 @@ export namespace LifelineAsset {
     /**
      *   property status: active
      *
-     *   display name: 'ConditionScore'
+     *   display name: 'AssetCondition'
      */
-    readonly conditionScore: $PropType['double'] | undefined;
+    readonly assetCondition: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageZone'
+     */
+    readonly coverageZone: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,12 +97,6 @@ export namespace LifelineAsset {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
-     */
-    readonly isOperational: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastInspection'
      */
     readonly lastInspection: $PropType['timestamp'] | undefined;
@@ -90,6 +106,24 @@ export namespace LifelineAsset {
      *   display name: 'LifelineType'
      */
     readonly lifelineType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperationalStatus'
+     */
+    readonly operationalStatus: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +166,7 @@ export interface LifelineAsset extends $ObjectTypeDefinition {
     strictProps: LifelineAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LifelineAsset';
-    description: 'A physical or logical lifeline resource (hikari, mizuho, kamado, noroshi) held as commons property.';
+    description: 'A physical or logical lifeline asset (hikari, mizuho, kama, tsuushin) held as commons property under iriai membership rights.';
     displayName: 'Lifeline Asset';
     icon: {
       type: 'blueprint';
@@ -141,13 +175,16 @@ export interface LifelineAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageMaps: $ObjectMetadata.Link<LifelineCoverageMap, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coverageMap: $ObjectMetadata.Link<LifelineCoverageMap, false>;
+      governanceDecision: $ObjectMetadata.Link<GovernanceDecision, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       verdicts: $ObjectMetadata.Link<MaintenanceVerdict, true>;
     };
     pluralDisplayName: '';
@@ -157,9 +194,21 @@ export interface LifelineAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConditionScore'
+       *   display name: 'AssetCondition'
        */
-      conditionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      assetCondition: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageZone'
+       */
+      coverageZone: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,12 +242,6 @@ export interface LifelineAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
-       */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastInspection'
        */
       lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -208,6 +251,24 @@ export interface LifelineAsset extends $ObjectTypeDefinition {
        *   display name: 'LifelineType'
        */
       lifelineType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperationalStatus'
+       */
+      operationalStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

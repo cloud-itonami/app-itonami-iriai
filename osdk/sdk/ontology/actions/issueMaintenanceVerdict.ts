@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueMaintenanceVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessedAt: {
-      displayName: 'AssessedAt';
+    assetId: {
+      displayName: 'AssetId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,11 +53,23 @@ export namespace issueMaintenanceVerdict {
       nullable: false;
       type: 'string';
     };
-    requiresFunding: {
-      displayName: 'RequiresFunding';
+    issuedDate: {
+      displayName: 'IssuedDate';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -63,7 +81,7 @@ export namespace issueMaintenanceVerdict {
       displayName: 'UrgencyLevel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -71,8 +89,8 @@ export namespace issueMaintenanceVerdict {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
+    verdictType: {
+      displayName: 'VerdictType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +98,12 @@ export namespace issueMaintenanceVerdict {
   };
 
   /**
-   * Issue a maintenance verdict for a lifeline asset based on condition assessment.
+   * Issue a maintenance verdict for a lifeline asset with execution mode binding via validation digest.
    */
   export interface Params {
-    readonly assessedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly assetId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,21 +115,25 @@ export namespace issueMaintenanceVerdict {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresFunding?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly urgencyLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly urgencyLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdict: ActionParam.PrimitiveType<'string'>;
+    readonly verdictType: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a maintenance verdict for a lifeline asset based on condition assessment.
+     * Issue a maintenance verdict for a lifeline asset with execution mode binding via validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueMaintenanceVerdict.Params,
@@ -124,28 +148,31 @@ export namespace issueMaintenanceVerdict {
 }
 
 /**
- * Issue a maintenance verdict for a lifeline asset based on condition assessment.
+ * Issue a maintenance verdict for a lifeline asset with execution mode binding via validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} assessedAt
+ * @param {ActionParam.PrimitiveType<"string">} assetId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresFunding]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"integer">} urgencyLevel
+ * @param {ActionParam.PrimitiveType<"string">} urgencyLevel
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdict
+ * @param {ActionParam.PrimitiveType<"string">} verdictType
  */
 export interface issueMaintenanceVerdict extends ActionDefinition<issueMaintenanceVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueMaintenanceVerdict';
-    description: 'Issue a maintenance verdict for a lifeline asset based on condition assessment.';
+    description: 'Issue a maintenance verdict for a lifeline asset with execution mode binding via validation digest.';
     displayName: 'Issue Maintenance Verdict';
     modifiedEntities: {
       MaintenanceVerdict: {

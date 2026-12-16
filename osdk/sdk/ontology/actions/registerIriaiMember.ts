@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIriaiMember {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activeStatus: {
+      displayName: 'ActiveStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +53,41 @@ export namespace registerIriaiMember {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    memberName: {
+      displayName: 'MemberName';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    joinedAt: {
-      displayName: 'JoinedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     membershipTier: {
       displayName: 'MembershipTier';
       multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sbtAddress: {
-      displayName: 'SbtAddress';
+    registrationDate: {
+      displayName: 'RegistrationDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sbtBalance: {
+      displayName: 'SbtBalance';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,13 @@ export namespace registerIriaiMember {
   };
 
   /**
-   * Register a new member into the commons with their SBT address and membership tier.
+   * Register a new member into the iriai commons with initial SBT allocation and membership tier assignment.
    */
   export interface Params {
+    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +121,17 @@ export namespace registerIriaiMember {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly memberName: ActionParam.PrimitiveType<'string'>;
 
-    readonly joinedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly membershipTier: ActionParam.PrimitiveType<'string'>;
 
-    readonly membershipTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sbtAddress: ActionParam.PrimitiveType<'string'>;
+    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sbtBalance: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerIriaiMember {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new member into the commons with their SBT address and membership tier.
+     * Register a new member into the iriai commons with initial SBT allocation and membership tier assignment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIriaiMember.Params,
@@ -124,28 +156,32 @@ export namespace registerIriaiMember {
 }
 
 /**
- * Register a new member into the commons with their SBT address and membership tier.
+ * Register a new member into the iriai commons with initial SBT allocation and membership tier assignment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} joinedAt
- * @param {ActionParam.PrimitiveType<"string">} [membershipTier]
- * @param {ActionParam.PrimitiveType<"string">} sbtAddress
+ * @param {ActionParam.PrimitiveType<"string">} memberName
+ * @param {ActionParam.PrimitiveType<"string">} membershipTier
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} sbtBalance
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerIriaiMember extends ActionDefinition<registerIriaiMember.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIriaiMember';
-    description: 'Register a new member into the commons with their SBT address and membership tier.';
+    description: 'Register a new member into the iriai commons with initial SBT allocation and membership tier assignment.';
     displayName: 'Register Iriai Member';
     modifiedEntities: {
       IriaiMember: {

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LifelineAsset } from './LifelineAsset.js';
-import type { CommonsFundingProposal } from './CommonsFundingProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,38 @@ import type {
 
 export namespace MaintenanceVerdict {
   export type PropertyKeys =
-    | 'assessedAt'
+    | 'assetId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requiresFunding'
+    | 'issuedDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'urgencyLevel'
     | 'validationDigest'
-    | 'verdict';
+    | 'verdictType';
 
   export interface Links {
     readonly asset: $SingleLinkAccessor<LifelineAsset>;
-    readonly fundingProposals: CommonsFundingProposal.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedAt'
+     *   display name: 'AssetId'
      */
-    readonly assessedAt: $PropType['timestamp'] | undefined;
+    readonly assetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +82,21 @@ export namespace MaintenanceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresFunding'
+     *   display name: 'IssuedDate'
      */
-    readonly requiresFunding: $PropType['boolean'] | undefined;
+    readonly issuedDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,7 +108,7 @@ export namespace MaintenanceVerdict {
      *
      *   display name: 'UrgencyLevel'
      */
-    readonly urgencyLevel: $PropType['integer'] | undefined;
+    readonly urgencyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +118,9 @@ export namespace MaintenanceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'Verdict'
+     *   display name: 'VerdictType'
      */
-    readonly verdict: $PropType['string'] | undefined;
+    readonly verdictType: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +151,7 @@ export interface MaintenanceVerdict extends $ObjectTypeDefinition {
     strictProps: MaintenanceVerdict.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaintenanceVerdict';
-    description: 'An assessment verdict on whether a lifeline asset requires maintenance intervention.';
+    description: 'A maintenance verdict issued for a lifeline asset, determining repair, replacement, or decommission status.';
     displayName: 'Maintenance Verdict';
     icon: {
       type: 'blueprint';
@@ -141,14 +160,13 @@ export interface MaintenanceVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       asset: $ObjectMetadata.Link<LifelineAsset, false>;
-      fundingProposals: $ObjectMetadata.Link<CommonsFundingProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +175,15 @@ export interface MaintenanceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedAt'
+       *   display name: 'AssetId'
        */
-      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +217,21 @@ export interface MaintenanceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresFunding'
+       *   display name: 'IssuedDate'
        */
-      requiresFunding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      issuedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +243,7 @@ export interface MaintenanceVerdict extends $ObjectTypeDefinition {
        *
        *   display name: 'UrgencyLevel'
        */
-      urgencyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,9 +253,9 @@ export interface MaintenanceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verdict'
+       *   display name: 'VerdictType'
        */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
+      verdictType: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MaintenanceVerdict';
     status: 'ACTIVE';

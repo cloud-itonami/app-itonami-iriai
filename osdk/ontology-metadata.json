@@ -2,7 +2,7 @@
   "actionTypes": {
     "cast-governance-vote": {
       "apiName": "cast-governance-vote",
-      "description": "Record a member's vote (for/against) on a governance decision under 1 SBT = 1 vote.",
+      "description": "Record a member's SBT-weighted vote on a governance decision, enforcing 1 SBT = 1 vote charter rule.",
       "displayName": "Cast Governance Vote",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "bindingStatus": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "BindingStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,13 +38,13 @@
           "required": true,
           "typeClasses": []
         },
-        "decidedAt": {
+        "decisionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DecidedAt",
-          "required": false,
+          "displayName": "DecisionDate",
+          "required": true,
           "typeClasses": []
         },
         "decisionType": {
@@ -118,6 +136,33 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relatedProposalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedProposalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -135,24 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "votesAgainst": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "VotesAgainst",
-          "required": true,
-          "typeClasses": []
-        },
-        "votesFor": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "VotesFor",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.cast-governance-vote",
@@ -160,7 +187,7 @@
     },
     "issue-maintenance-verdict": {
       "apiName": "issue-maintenance-verdict",
-      "description": "Issue a maintenance verdict for a lifeline asset based on condition assessment.",
+      "description": "Issue a maintenance verdict for a lifeline asset with execution mode binding via validation digest.",
       "displayName": "Issue Maintenance Verdict",
       "operations": [
         {
@@ -169,13 +196,22 @@
         }
       ],
       "parameters": {
-        "assessedAt": {
+        "assetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AssessedAt",
+          "displayName": "AssetId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,12 +303,30 @@
             }
           }
         },
-        "requiresFunding": {
+        "issuedDate": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "RequiresFunding",
+          "displayName": "IssuedDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -287,7 +341,7 @@
         },
         "urgencyLevel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "UrgencyLevel",
@@ -303,12 +357,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verdict": {
+        "verdictType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Verdict",
+          "displayName": "VerdictType",
           "required": true,
           "typeClasses": []
         }
@@ -318,7 +372,7 @@
     },
     "record-asset-inspection": {
       "apiName": "record-asset-inspection",
-      "description": "Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection.",
+      "description": "Record a new inspection of a lifeline asset, updating condition assessment and operational status.",
       "displayName": "Record Asset Inspection",
       "operations": [
         {
@@ -327,12 +381,30 @@
         }
       ],
       "parameters": {
-        "conditionScore": {
+        "assetCondition": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConditionScore",
+          "displayName": "AssetCondition",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageZone": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CoverageZone",
           "required": true,
           "typeClasses": []
         },
@@ -425,22 +497,13 @@
             }
           }
         },
-        "isOperational": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsOperational",
-          "required": false,
-          "typeClasses": []
-        },
         "lastInspection": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "LastInspection",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "lifelineType": {
@@ -450,6 +513,33 @@
           "description": "",
           "displayName": "LifelineType",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +566,7 @@
     },
     "register-iriai-member": {
       "apiName": "register-iriai-member",
-      "description": "Register a new member into the commons with their SBT address and membership tier.",
+      "description": "Register a new member into the iriai commons with initial SBT allocation and membership tier assignment.",
       "displayName": "Register Iriai Member",
       "operations": [
         {
@@ -485,6 +575,24 @@
         }
       ],
       "parameters": {
+        "activeStatus": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,21 +682,12 @@
             }
           }
         },
-        "isActive": {
+        "memberName": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "joinedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "JoinedAt",
+          "displayName": "MemberName",
           "required": true,
           "typeClasses": []
         },
@@ -598,15 +697,42 @@
           },
           "description": "",
           "displayName": "MembershipTier",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "sbtAddress": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SbtAddress",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sbtBalance": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SbtBalance",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +760,7 @@
     },
     "submit-funding-proposal": {
       "apiName": "submit-funding-proposal",
-      "description": "Submit a new funding proposal for lifeline maintenance or improvement.",
+      "description": "Submit a new funding proposal for commons operations, initiating the governance vote cycle.",
       "displayName": "Submit Funding Proposal",
       "operations": [
         {
@@ -643,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,22 +867,31 @@
             }
           }
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "purpose": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Purpose",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalTitle",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "requestedAmount": {
@@ -759,12 +903,21 @@
           "required": true,
           "typeClasses": []
         },
-        "submittedAt": {
+        "submissionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmittedAt",
+          "displayName": "SubmissionDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetLifeline": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetLifeline",
           "required": true,
           "typeClasses": []
         },
@@ -785,6 +938,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "voteCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VoteCount",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-funding-proposal",
@@ -793,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-iriai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommonsFundingProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,20 +1066,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "triggeringVerdict",
-          "cardinality": "ONE",
-          "displayName": "triggeringVerdict",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MaintenanceVerdict.verdict-triggers-funding.CommonsFundingProposal",
-          "objectTypeApiName": "MaintenanceVerdict",
+          "apiName": "decisions",
+          "cardinality": "MANY",
+          "displayName": "decisions",
+          "linkTypeRid": "ri.CommonsFundingProposal.proposal-has-governance-decision.GovernanceDecision",
+          "objectTypeApiName": "GovernanceDecision",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governanceDecisions",
-          "cardinality": "MANY",
-          "displayName": "governanceDecisions",
-          "linkTypeRid": "ri.CommonsFundingProposal.proposal-governed-by-decision.GovernanceDecision",
-          "objectTypeApiName": "GovernanceDecision",
+          "apiName": "member",
+          "cardinality": "ONE",
+          "displayName": "member",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IriaiMember.member-votes-on-proposal.CommonsFundingProposal",
+          "objectTypeApiName": "IriaiMember",
           "status": "ACTIVE"
         }
       ],
@@ -933,7 +1087,7 @@
         "aliases": [],
         "apiName": "CommonsFundingProposal",
         "datasources": [],
-        "description": "A proposal for funding allocation to maintain or improve a lifeline under the commons model.",
+        "description": "A proposal for funding commons operations, subject to governance vote under 1 SBT = 1 vote rule.",
         "displayName": "Commons Funding Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -943,6 +1097,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommonsFundingProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1003,24 +1169,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.CommonsFundingProposal.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommonsFundingProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "purpose": {
+          "proposalTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Purpose",
-            "rid": "ri.CommonsFundingProposal.purpose",
+            "displayName": "ProposalTitle",
+            "rid": "ri.CommonsFundingProposal.proposalTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommonsFundingProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1039,12 +1217,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedAt": {
+          "submissionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SubmittedAt",
-            "rid": "ri.CommonsFundingProposal.submittedAt",
+            "displayName": "SubmissionDate",
+            "rid": "ri.CommonsFundingProposal.submissionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetLifeline": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetLifeline",
+            "rid": "ri.CommonsFundingProposal.targetLifeline",
             "status": {
               "type": "active"
             },
@@ -1074,6 +1264,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "voteCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VoteCount",
+            "rid": "ri.CommonsFundingProposal.voteCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CommonsFundingProposal",
@@ -1085,7 +1287,7 @@
     "GovernanceDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1094,21 +1296,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedProposal",
+          "apiName": "proposal",
           "cardinality": "ONE",
-          "displayName": "governedProposal",
+          "displayName": "proposal",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommonsFundingProposal.proposal-governed-by-decision.GovernanceDecision",
+          "linkTypeRid": "ri.CommonsFundingProposal.proposal-has-governance-decision.GovernanceDecision",
           "objectTypeApiName": "CommonsFundingProposal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "decision",
-          "cardinality": "ONE",
-          "displayName": "decision",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IriaiMember.member-votes-on-decision.GovernanceDecision",
-          "objectTypeApiName": "IriaiMember",
+          "apiName": "boundAssets",
+          "cardinality": "MANY",
+          "displayName": "boundAssets",
+          "linkTypeRid": "ri.GovernanceDecision.governance-decision-binds-asset.LifelineAsset",
+          "objectTypeApiName": "LifelineAsset",
           "status": "ACTIVE"
         }
       ],
@@ -1116,7 +1317,7 @@
         "aliases": [],
         "apiName": "GovernanceDecision",
         "datasources": [],
-        "description": "A binding decision made under 1 SBT = 1 vote governance for the commons.",
+        "description": "A binding governance decision made by iriai members under the 1 SBT = 1 vote charter rule.",
         "displayName": "Governance Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1126,6 +1327,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "bindingStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "BindingStatus",
+            "rid": "ri.GovernanceDecision.bindingStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernanceDecision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1138,12 +1363,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decidedAt": {
+          "decisionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DecidedAt",
-            "rid": "ri.GovernanceDecision.decidedAt",
+            "displayName": "DecisionDate",
+            "rid": "ri.GovernanceDecision.decisionDate",
             "status": {
               "type": "active"
             },
@@ -1210,6 +1435,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernanceDecision.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedProposalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedProposalId",
+            "rid": "ri.GovernanceDecision.relatedProposalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernanceDecision.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1233,30 +1494,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "votesAgainst": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VotesAgainst",
-            "rid": "ri.GovernanceDecision.votesAgainst",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "votesFor": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VotesFor",
-            "rid": "ri.GovernanceDecision.votesFor",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GovernanceDecision",
@@ -1268,7 +1505,7 @@
     "IriaiMember": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1277,11 +1514,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "castVotes",
+          "apiName": "proposalsVotedOn",
           "cardinality": "MANY",
-          "displayName": "castVotes",
-          "linkTypeRid": "ri.IriaiMember.member-votes-on-decision.GovernanceDecision",
-          "objectTypeApiName": "GovernanceDecision",
+          "displayName": "proposalsVotedOn",
+          "linkTypeRid": "ri.IriaiMember.member-votes-on-proposal.CommonsFundingProposal",
+          "objectTypeApiName": "CommonsFundingProposal",
           "status": "ACTIVE"
         }
       ],
@@ -1289,8 +1526,8 @@
         "aliases": [],
         "apiName": "IriaiMember",
         "datasources": [],
-        "description": "A member holding iriai rights of use over the commons lifelines, identified by SBT.",
-        "displayName": "Iriai Member (入会員)",
+        "description": "A registered member of the iriai commons holding 入会権 (right of use) over the shared lifeline resources.",
+        "displayName": "Iriai Member",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1299,6 +1536,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activeStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveStatus",
+            "rid": "ri.IriaiMember.activeStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IriaiMember.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1359,24 +1620,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "memberName": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.IriaiMember.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "joinedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "JoinedAt",
-            "rid": "ri.IriaiMember.joinedAt",
+            "displayName": "MemberName",
+            "rid": "ri.IriaiMember.memberName",
             "status": {
               "type": "active"
             },
@@ -1395,12 +1644,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sbtAddress": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SbtAddress",
-            "rid": "ri.IriaiMember.sbtAddress",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IriaiMember.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationDate",
+            "rid": "ri.IriaiMember.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IriaiMember.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sbtBalance": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SbtBalance",
+            "rid": "ri.IriaiMember.sbtBalance",
             "status": {
               "type": "active"
             },
@@ -1441,7 +1726,7 @@
     "LifelineAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1458,11 +1743,39 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "coverageMaps",
-          "cardinality": "MANY",
-          "displayName": "coverageMaps",
-          "linkTypeRid": "ri.LifelineAsset.asset-covered-by-map.LifelineCoverageMap",
+          "apiName": "coverageMap",
+          "cardinality": "ONE",
+          "displayName": "coverageMap",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.LifelineCoverageMap.coverage-map-covers-asset.LifelineAsset",
           "objectTypeApiName": "LifelineCoverageMap",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governanceDecision",
+          "cardinality": "ONE",
+          "displayName": "governanceDecision",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernanceDecision.governance-decision-binds-asset.LifelineAsset",
+          "objectTypeApiName": "GovernanceDecision",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iriai-lifeline-commons-to-repository-anchor.LifelineAsset",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.iriai-lifeline-commons-to-canonical-parent.LifelineAsset",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1470,7 +1783,7 @@
         "aliases": [],
         "apiName": "LifelineAsset",
         "datasources": [],
-        "description": "A physical or logical lifeline resource (hikari, mizuho, kamado, noroshi) held as commons property.",
+        "description": "A physical or logical lifeline asset (hikari, mizuho, kama, tsuushin) held as commons property under iriai membership rights.",
         "displayName": "Lifeline Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1480,12 +1793,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "conditionScore": {
+          "assetCondition": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConditionScore",
-            "rid": "ri.LifelineAsset.conditionScore",
+            "displayName": "AssetCondition",
+            "rid": "ri.LifelineAsset.assetCondition",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LifelineAsset.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageZone": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CoverageZone",
+            "rid": "ri.LifelineAsset.coverageZone",
             "status": {
               "type": "active"
             },
@@ -1552,18 +1889,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsOperational",
-            "rid": "ri.LifelineAsset.isOperational",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastInspection": {
             "dataType": {
               "type": "timestamp"
@@ -1582,6 +1907,42 @@
             },
             "displayName": "LifelineType",
             "rid": "ri.LifelineAsset.lifelineType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LifelineAsset.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "OperationalStatus",
+            "rid": "ri.LifelineAsset.operationalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LifelineAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1622,7 +1983,7 @@
     "LifelineCoverageMap": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1631,11 +1992,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredAsset",
-          "cardinality": "ONE",
-          "displayName": "coveredAsset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LifelineAsset.asset-covered-by-map.LifelineCoverageMap",
+          "apiName": "coveredAssets",
+          "cardinality": "MANY",
+          "displayName": "coveredAssets",
+          "linkTypeRid": "ri.LifelineCoverageMap.coverage-map-covers-asset.LifelineAsset",
           "objectTypeApiName": "LifelineAsset",
           "status": "ACTIVE"
         }
@@ -1644,7 +2004,7 @@
         "aliases": [],
         "apiName": "LifelineCoverageMap",
         "datasources": [],
-        "description": "A geographic or population coverage map showing which areas are served by which lifelines.",
+        "description": "A geographic mapping of lifeline coverage zones and their service status across the commons territory.",
         "displayName": "Lifeline Coverage Map",
         "icon": {
           "color": "#2D72D2",
@@ -1654,24 +2014,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coverageRatio": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CoverageRatio",
-            "rid": "ri.LifelineCoverageMap.coverageRatio",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LifelineCoverageMap.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageRegion": {
+          "coveredPopulation": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "CoverageRegion",
-            "rid": "ri.LifelineCoverageMap.coverageRegion",
+            "displayName": "CoveredPopulation",
+            "rid": "ri.LifelineCoverageMap.coveredPopulation",
             "status": {
               "type": "active"
             },
@@ -1738,24 +2098,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "mapUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.LifelineCoverageMap.lastUpdated",
+            "displayName": "MapUpdated",
+            "rid": "ri.LifelineCoverageMap.mapUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "populationServed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PopulationServed",
-            "rid": "ri.LifelineCoverageMap.populationServed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LifelineCoverageMap.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LifelineCoverageMap.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceReliability": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ServiceReliability",
+            "rid": "ri.LifelineCoverageMap.serviceReliability",
             "status": {
               "type": "active"
             },
@@ -1785,6 +2169,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "zoneName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ZoneName",
+            "rid": "ri.LifelineCoverageMap.zoneName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.LifelineCoverageMap",
@@ -1796,7 +2192,7 @@
     "MaintenanceVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1812,21 +2208,13 @@
           "linkTypeRid": "ri.LifelineAsset.asset-has-maintenance-verdict.MaintenanceVerdict",
           "objectTypeApiName": "LifelineAsset",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "fundingProposals",
-          "cardinality": "MANY",
-          "displayName": "fundingProposals",
-          "linkTypeRid": "ri.MaintenanceVerdict.verdict-triggers-funding.CommonsFundingProposal",
-          "objectTypeApiName": "CommonsFundingProposal",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "MaintenanceVerdict",
         "datasources": [],
-        "description": "An assessment verdict on whether a lifeline asset requires maintenance intervention.",
+        "description": "A maintenance verdict issued for a lifeline asset, determining repair, replacement, or decommission status.",
         "displayName": "Maintenance Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -1836,12 +2224,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessedAt": {
+          "assetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AssessedAt",
-            "rid": "ri.MaintenanceVerdict.assessedAt",
+            "displayName": "AssetId",
+            "rid": "ri.MaintenanceVerdict.assetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaintenanceVerdict.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1908,12 +2308,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresFunding": {
+          "issuedDate": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "RequiresFunding",
-            "rid": "ri.MaintenanceVerdict.requiresFunding",
+            "displayName": "IssuedDate",
+            "rid": "ri.MaintenanceVerdict.issuedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaintenanceVerdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaintenanceVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1934,7 +2358,7 @@
           },
           "urgencyLevel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "UrgencyLevel",
             "rid": "ri.MaintenanceVerdict.urgencyLevel",
@@ -1956,12 +2380,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdict": {
+          "verdictType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Verdict",
-            "rid": "ri.MaintenanceVerdict.verdict",
+            "displayName": "VerdictType",
+            "rid": "ri.MaintenanceVerdict.verdictType",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iriaiLifelineCommonsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "iriaiLifelineCommonsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iriai-lifeline-commons-to-repository-anchor.LifelineAsset",
+          "objectTypeApiName": "LifelineAsset",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iriaiLifelineCommonsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "iriaiLifelineCommonsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.iriai-lifeline-commons-to-canonical-parent.LifelineAsset",
+          "objectTypeApiName": "LifelineAsset",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiIriai",
-    "description": "Governed ontology for the iriai (入会) commons-assessment actor that models four lifelines (electricity, water, gas, telecom) as collectively-held rights of use under 1 SBT = 1 vote governance.",
-    "displayName": "Iriai Lifeline Commons Ontology",
+    "description": "Governed ontology for the iriai (入会) commons-assessment actor managing four lifelines (electricity, water, gas, telecom) as collectively-held rights of use under 1 SBT = 1 vote governance.",
+    "displayName": "Iriai Lifeline Commons",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-iriai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

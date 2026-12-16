@@ -12,11 +12,13 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   CommonsFundingProposal,
+  RepositoryAnchor,
   GovernanceDecision,
   IriaiMember,
   LifelineAsset,
   LifelineCoverageMap,
   MaintenanceVerdict,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

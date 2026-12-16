@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { CommonsFundingProposal } from './CommonsFundingProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,39 @@ import type {
 
 export namespace IriaiMember {
   export type PropertyKeys =
+    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'joinedAt'
+    | 'memberName'
     | 'membershipTier'
-    | 'sbtAddress'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
+    | 'sbtBalance'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly castVotes: GovernanceDecision.ObjectSet;
+    readonly proposalsVotedOn: CommonsFundingProposal.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveStatus'
+     */
+    readonly activeStatus: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +83,9 @@ export namespace IriaiMember {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MemberName'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'JoinedAt'
-     */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
+    readonly memberName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,27 @@ export namespace IriaiMember {
     /**
      *   property status: active
      *
-     *   display name: 'SbtAddress'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sbtAddress: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SbtBalance'
+     */
+    readonly sbtBalance: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +158,8 @@ export interface IriaiMember extends $ObjectTypeDefinition {
     strictProps: IriaiMember.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IriaiMember';
-    description: 'A member holding iriai rights of use over the commons lifelines, identified by SBT.';
-    displayName: 'Iriai Member (入会員)';
+    description: 'A registered member of the iriai commons holding 入会権 (right of use) over the shared lifeline resources.';
+    displayName: 'Iriai Member';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,30 @@ export interface IriaiMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      castVotes: $ObjectMetadata.Link<GovernanceDecision, true>;
+      proposalsVotedOn: $ObjectMetadata.Link<CommonsFundingProposal, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveStatus'
+       */
+      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +224,9 @@ export interface IriaiMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MemberName'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'JoinedAt'
-       */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      memberName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,27 @@ export interface IriaiMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SbtAddress'
+       *   display name: 'OntologyVerificationState'
        */
-      sbtAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SbtBalance'
+       */
+      sbtBalance: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

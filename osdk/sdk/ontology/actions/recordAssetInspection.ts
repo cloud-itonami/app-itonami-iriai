@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAssetInspection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    conditionScore: {
-      displayName: 'ConditionScore';
+    assetCondition: {
+      displayName: 'AssetCondition';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageZone: {
+      displayName: 'CoverageZone';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,22 +59,34 @@ export namespace recordAssetInspection {
       nullable: false;
       type: 'string';
     };
-    isOperational: {
-      displayName: 'IsOperational';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lastInspection: {
       displayName: 'LastInspection';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     lifelineType: {
       displayName: 'LifelineType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    operationalStatus: {
+      displayName: 'OperationalStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +104,14 @@ export namespace recordAssetInspection {
   };
 
   /**
-   * Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection.
+   * Record a new inspection of a lifeline asset, updating condition assessment and operational status.
    */
   export interface Params {
-    readonly conditionScore: ActionParam.PrimitiveType<'double'>;
+    readonly assetCondition: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageZone: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +123,15 @@ export namespace recordAssetInspection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly lastInspection: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastInspection?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly lifelineType: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operationalStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace recordAssetInspection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection.
+     * Record a new inspection of a lifeline asset, updating condition assessment and operational status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAssetInspection.Params,
@@ -124,28 +156,32 @@ export namespace recordAssetInspection {
 }
 
 /**
- * Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection.
+ * Record a new inspection of a lifeline asset, updating condition assessment and operational status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} conditionScore
+ * @param {ActionParam.PrimitiveType<"string">} assetCondition
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} coverageZone
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastInspection
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspection]
  * @param {ActionParam.PrimitiveType<"string">} lifelineType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [operationalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAssetInspection extends ActionDefinition<recordAssetInspection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAssetInspection';
-    description: 'Record a new condition inspection for a lifeline asset, updating conditionScore and lastInspection.';
+    description: 'Record a new inspection of a lifeline asset, updating condition assessment and operational status.';
     displayName: 'Record Asset Inspection';
     modifiedEntities: {
       LifelineAsset: {

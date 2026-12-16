@@ -17,35 +17,38 @@ import type {
 
 export namespace LifelineCoverageMap {
   export type PropertyKeys =
-    | 'coverageRatio'
-    | 'coverageRegion'
+    | 'canonicalTargetId'
+    | 'coveredPopulation'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'populationServed'
+    | 'mapUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'serviceReliability'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'zoneName';
 
   export interface Links {
-    readonly coveredAsset: $SingleLinkAccessor<LifelineAsset>;
+    readonly coveredAssets: LifelineAsset.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageRatio'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageRatio: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageRegion'
+     *   display name: 'CoveredPopulation'
      */
-    readonly coverageRegion: $PropType['string'] | undefined;
+    readonly coveredPopulation: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,27 @@ export namespace LifelineCoverageMap {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'MapUpdated'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly mapUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PopulationServed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly populationServed: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceReliability'
+     */
+    readonly serviceReliability: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +115,12 @@ export namespace LifelineCoverageMap {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ZoneName'
+     */
+    readonly zoneName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface LifelineCoverageMap extends $ObjectTypeDefinition {
     strictProps: LifelineCoverageMap.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LifelineCoverageMap';
-    description: 'A geographic or population coverage map showing which areas are served by which lifelines.';
+    description: 'A geographic mapping of lifeline coverage zones and their service status across the commons territory.';
     displayName: 'Lifeline Coverage Map';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface LifelineCoverageMap extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredAsset: $ObjectMetadata.Link<LifelineAsset, false>;
+      coveredAssets: $ObjectMetadata.Link<LifelineAsset, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,15 @@ export interface LifelineCoverageMap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageRatio'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageRegion'
+       *   display name: 'CoveredPopulation'
        */
-      coverageRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      coveredPopulation: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,27 @@ export interface LifelineCoverageMap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'MapUpdated'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mapUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationServed'
+       *   display name: 'OntologyVerificationState'
        */
-      populationServed: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceReliability'
+       */
+      serviceReliability: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +250,12 @@ export interface LifelineCoverageMap extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ZoneName'
+       */
+      zoneName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.LifelineCoverageMap';
     status: 'ACTIVE';

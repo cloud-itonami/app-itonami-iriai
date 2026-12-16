@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MaintenanceVerdict } from './MaintenanceVerdict.js';
 import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { IriaiMember } from './IriaiMember.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,34 @@ import type {
 
 export namespace CommonsFundingProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'purpose'
+    | 'ontologyVerificationState'
+    | 'proposalTitle'
+    | 'repositoryAnchorId'
     | 'requestedAmount'
-    | 'submittedAt'
+    | 'submissionDate'
+    | 'targetLifeline'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'voteCount';
 
   export interface Links {
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
-    readonly triggeringVerdict: $SingleLinkAccessor<MaintenanceVerdict>;
+    readonly decisions: GovernanceDecision.ObjectSet;
+    readonly member: $SingleLinkAccessor<IriaiMember>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +79,21 @@ export namespace CommonsFundingProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Purpose'
+     *   display name: 'ProposalTitle'
      */
-    readonly purpose: $PropType['string'] | undefined;
+    readonly proposalTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +103,15 @@ export namespace CommonsFundingProposal {
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SubmissionDate'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly submissionDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetLifeline'
+     */
+    readonly targetLifeline: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +124,12 @@ export namespace CommonsFundingProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VoteCount'
+     */
+    readonly voteCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +160,7 @@ export interface CommonsFundingProposal extends $ObjectTypeDefinition {
     strictProps: CommonsFundingProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommonsFundingProposal';
-    description: 'A proposal for funding allocation to maintain or improve a lifeline under the commons model.';
+    description: 'A proposal for funding commons operations, subject to governance vote under 1 SBT = 1 vote rule.';
     displayName: 'Commons Funding Proposal';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface CommonsFundingProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      triggeringVerdict: $ObjectMetadata.Link<MaintenanceVerdict, false>;
+      decisions: $ObjectMetadata.Link<GovernanceDecision, true>;
+      member: $ObjectMetadata.Link<IriaiMember, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +221,21 @@ export interface CommonsFundingProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Purpose'
+       *   display name: 'ProposalTitle'
        */
-      purpose: $PropertyDef<'string', 'nullable', 'single'>;
+      proposalTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +245,15 @@ export interface CommonsFundingProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SubmissionDate'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetLifeline'
+       */
+      targetLifeline: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +266,12 @@ export interface CommonsFundingProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VoteCount'
+       */
+      voteCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CommonsFundingProposal';
     status: 'ACTIVE';
